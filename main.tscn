@@ -4,23 +4,56 @@
 [ext_resource type="Texture2D" uid="uid://byumftikwcrd" path="res://assets/bg.png" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://r6sc16b0f066" path="res://birb.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://baeptwviije73" path="res://pipes.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://vmpoi8fho12t" path="res://assets/ground.png" id="5_lquwl"]
 
-[node name="Main" type="Node2D" unique_id=249388178]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(960, 169)
+
+[node name="Main" type="Node2D" unique_id=249388178 node_paths=PackedStringArray("score_label", "highscore_label")]
 script = ExtResource("1_h2yge")
 pipe_scene = ExtResource("2_h2yge")
-max_y = 300.0
+min_y = 100.0
+max_y = 450.0
+score_label = NodePath("Score")
+highscore_label = NodePath("HighScore")
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=1732209013]
 position = Vector2(432, 384)
 texture = ExtResource("1_ig7tw")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=729706625]
+z_index = 2
+position = Vector2(419, 852)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1066468764]
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=190821335]
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("5_lquwl")
+
 [node name="Pipes" parent="." unique_id=882252893 instance=ExtResource("2_h2yge")]
+z_index = 1
 position = Vector2(677, 385)
 
 [node name="Birb" parent="." unique_id=386430728 instance=ExtResource("2_0xm2m")]
 position = Vector2(177, 370)
 
 [node name="PipeTimer" type="Timer" parent="." unique_id=541799181]
-wait_time = 1.5999999999999999
+wait_time = 1.6
+
+[node name="Score" type="Label" parent="." unique_id=1145190255]
+offset_left = 25.0
+offset_top = 19.0
+offset_right = 73.0
+offset_bottom = 42.0
+text = "Score:"
+
+[node name="HighScore" type="Label" parent="." unique_id=1974911723]
+offset_left = 24.0
+offset_top = 41.0
+offset_right = 110.0
+offset_bottom = 64.0
+text = "Highscore: "
 
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

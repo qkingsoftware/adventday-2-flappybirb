@@ -1,15 +1,30 @@
 [gd_scene format=3 uid="uid://r6sc16b0f066"]
 
-[ext_resource type="Texture2D" uid="uid://bsicat325x4sy" path="res://assets/bird2.png" id="1_o4c0a"]
 [ext_resource type="Script" uid="uid://da71qntdnoh7r" path="res://birb.gd" id="1_oeidj"]
-[ext_resource type="Texture2D" uid="uid://t0nuecladbug" path="res://assets/bird1.png" id="2_oeidj"]
-[ext_resource type="Texture2D" uid="uid://ct1ukcxdway1a" path="res://assets/bird3.png" id="3_r7t4e"]
+[ext_resource type="Texture2D" uid="uid://bx8280itnloiy" path="res://assets/birb.png" id="2_o4c0a"]
+[ext_resource type="AudioStream" uid="uid://bgoa6h45keycy" path="res://assets/flap.wav" id="5_r7t4e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeidj"]
+atlas = ExtResource("2_o4c0a")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7t4e"]
+atlas = ExtResource("2_o4c0a")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fyu0"]
+atlas = ExtResource("2_o4c0a")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k33r"]
+atlas = ExtResource("2_o4c0a")
+region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8fyu0"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_o4c0a")
+"texture": SubResource("AtlasTexture_oeidj")
 }],
 "loop": 1,
 "name": &"default",
@@ -17,13 +32,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_oeidj")
+"texture": SubResource("AtlasTexture_r7t4e")
 }, {
 "duration": 1.0,
-"texture": ExtResource("1_o4c0a")
+"texture": SubResource("AtlasTexture_8fyu0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_r7t4e")
+"texture": SubResource("AtlasTexture_2k33r")
 }],
 "loop": 0,
 "name": &"flap",
@@ -31,17 +46,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_asacb"]
-radius = 17.0
-height = 52.0
+radius = 13.0
+height = 38.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ptjc2"]
-radius = 18.027756
+radius = 13.038404
 
 [node name="Birb" type="CharacterBody2D" unique_id=386430728]
 script = ExtResource("1_oeidj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1574860736]
+scale = Vector2(2.1875, 2.1875)
 sprite_frames = SubResource("SpriteFrames_8fyu0")
+animation = &"flap"
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1225756784]
 rotation = 1.5707964
@@ -52,3 +70,7 @@ shape = SubResource("CapsuleShape2D_asacb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=571903396]
 shape = SubResource("CircleShape2D_ptjc2")
 debug_color = Color(0.77340966, 0.38863274, 0.5628136, 0.41960785)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1397695144]
+stream = ExtResource("5_r7t4e")
+volume_db = -28.281
